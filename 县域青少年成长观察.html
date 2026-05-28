@@ -1,0 +1,1758 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>县域青少年成长观察</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap');
+:root{
+  --warm:#D85A30;--purple:#7B2D8E;--blue:#2680C2;--teal:#0E8E7E;--gold:#C6952B;
+  --green:#2D6A4F;--slate:#4A5568;--accent:#B85042;
+  --bg:#F7F6F3;--card:#fff;--text-1:#1a1a18;--text-2:#4a4a46;--text-3:#8a8a84;
+  --border:rgba(0,0,0,0.07);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text-1);line-height:1.6;}
+.container{max-width:1100px;margin:0 auto;padding:0 24px;}
+.hero{background:#1E2A38;color:#fff;padding:56px 0 44px;text-align:center;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--warm),var(--purple),var(--blue),var(--teal),var(--green));}
+.hero h1{font-size:30px;font-weight:900;letter-spacing:2px;margin-bottom:6px;}
+.hero .sub{font-size:13px;opacity:0.5;margin-bottom:16px;}
+.hero .qbox{display:inline-block;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:10px 24px;font-size:14px;line-height:1.8;max-width:750px;}
+.hero .qbox strong{color:#F9E795;}
+.sec{padding:44px 0 36px;}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.sec-num{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700;flex-shrink:0;}
+.sec-title{font-size:19px;font-weight:700;}
+.sec-sub{font-size:12px;color:var(--text-3);margin-top:2px;}
+.sec-divider{height:1px;background:var(--border);margin:36px 0 0;}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
+.stat-card{background:var(--card);border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,0.04);text-align:center;}
+.stat-card .big{font-size:26px;font-weight:900;line-height:1.2;}
+.stat-card .label{font-size:10.5px;color:var(--text-3);margin-top:3px;line-height:1.4;}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;}
+.box{background:var(--card);border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,0.04);}
+.box h4{font-size:12.5px;font-weight:600;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--border);}
+.box .item{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;color:var(--text-2);}
+.box .item .val{font-weight:600;color:var(--text-1);}
+.insight{background:var(--card);border-radius:10px;padding:14px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.04);margin-bottom:14px;font-size:12px;color:var(--text-2);line-height:1.75;border-left:4px solid;}
+.insight strong{color:var(--text-1);}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.bar-label{min-width:70px;font-size:10.5px;color:var(--text-2);text-align:right;flex-shrink:0;}
+.bar-track{flex:1;height:18px;background:#F0EFEC;border-radius:3px;}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;justify-content:flex-end;padding-right:5px;font-size:9.5px;color:#fff;font-weight:600;min-width:24px;}
+.cmp-group{margin-bottom:12px;}
+.cmp-label{font-size:11px;font-weight:600;margin-bottom:4px;}
+.cmp-pair{display:flex;gap:6px;margin-bottom:3px;}
+.cmp-school{font-size:9.5px;color:var(--text-3);min-width:52px;text-align:right;line-height:18px;}
+.cmp-track{flex:1;height:18px;background:#F0EFEC;border-radius:3px;}
+.cmp-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:6px;font-size:9.5px;color:#fff;font-weight:600;}
+.nav-bar{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:7px;}
+.nav-dot{width:9px;height:9px;border-radius:50%;background:rgba(0,0,0,0.1);cursor:pointer;transition:all 0.2s;}
+.nav-dot:hover{background:var(--accent);transform:scale(1.3);}
+.closing{background:#1E2A38;color:#fff;padding:36px 0 32px;text-align:center;position:relative;}
+.closing::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--warm),var(--purple),var(--blue),var(--teal),var(--green));}
+.closing h2{font-size:18px;font-weight:700;margin-bottom:14px;}
+.closing .resp{max-width:780px;margin:0 auto;font-size:13px;line-height:2;opacity:0.9;}
+.closing .resp strong{color:#F9E795;}
+.closing .org{margin-top:16px;font-size:10px;opacity:0.35;}
+.charts-section .page-title,.charts-section .page-subtitle{display:none;}
+.portrait-page{max-width:1100px;margin:0 auto;}
+.themes-page{max-width:1100px;margin:0 auto;padding:0!important;}
+.themes-page-header{display:none;}
+.portrait-page .footer-note,.themes-page .footer-note{font-size:9.5px;}
+
+:root {
+  /* 五种支持来源——高区分度 */
+  --c-family: #D85A30;       /* 暖橙 */
+  --c-school: #7B2D8E;       /* 深紫 */
+  --c-peers: #2680C2;        /* 钴蓝 */
+  --c-online: #0E8E7E;       /* 深青 */
+  --c-external: #C6952B;     /* 琥珀金 */
+  /* 三种生活空间背景——高区分度 */
+  --bg-rural: #FFF0D4;       /* 暖杏 */
+  --bg-town: #E4ECDA;        /* 淡绿 */
+  --bg-county: #D6E4F0;      /* 浅蓝 */
+  --bg-other: #F0E4F0;       /* 淡紫（跨省） */
+  --text-primary: #2c2c2a;
+  --text-secondary: #5f5e5a;
+  --text-tertiary: #888780;
+  --border-light: rgba(0,0,0,0.08);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+
+/* 全局阅读提示 */
+.reading-guide {
+  max-width: 1100px;
+  margin: 0 auto 2.5rem;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  padding: 24px 32px;
+}
+.reading-guide h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.reading-guide p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 6px;
+}
+.reading-guide .legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.reading-guide .legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.reading-guide .legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+.reading-guide .legend-loc-block {
+  width: 18px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid rgba(0,0,0,0.12);
+}
+.reading-guide .legend-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--border-light);
+  margin: 0 6px;
+}
+
+.chart-container {
+  max-width: 1100px;
+  margin: 0 auto 3.5rem;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.chart-header {
+  padding: 24px 32px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+.chart-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.chart-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 0;
+}
+
+.timeline {
+  display: flex;
+  min-height: 520px;
+  position: relative;
+}
+
+/* 纵轴标签 */
+.axis-labels {
+  width: 22px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border-right: 1px solid var(--border-light);
+}
+.axis-labels .axis-top {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 36px; /* 给 stage-label 留空 */
+}
+.axis-labels .axis-bottom {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.axis-labels span {
+  writing-mode: vertical-rl;
+  font-size: 10px;
+  color: var(--text-tertiary);
+  letter-spacing: 2px;
+}
+
+.stage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-light);
+  position: relative;
+}
+.stage:last-child { border-right: none; }
+
+.stage-label {
+  padding: 8px 10px 4px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border-light);
+  background: rgba(255,255,255,0.7);
+  position: relative;
+  z-index: 2;
+}
+.stage-location {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--text-tertiary);
+  display: block;
+  margin-top: 1px;
+}
+
+.stage-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.stage-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.events-positive {
+  flex: 1;
+  padding: 8px 6px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+}
+.center-line {
+  height: 2px;
+  background: #E74C3C;
+  opacity: 0.45;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+.events-negative {
+  flex: 1;
+  padding: 4px 6px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.event {
+  font-size: 10.5px;
+  line-height: 1.45;
+  padding: 4px 6px 4px 8px;
+  border-left: 3px solid;
+  border-radius: 0 4px 4px 0;
+  background: rgba(255,255,255,0.85);
+  color: var(--text-primary);
+  position: relative;
+}
+.event.ambiguous { opacity: 0.82; }
+.event-family { border-left-color: var(--c-family); }
+.event-school { border-left-color: var(--c-school); }
+.event-peers { border-left-color: var(--c-peers); }
+.event-online { border-left-color: var(--c-online); }
+.event-external { border-left-color: var(--c-external); background: rgba(198,149,43,0.15); }
+
+.outcome-box {
+  margin: 0 6px 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.outcome-expand {
+  background: rgba(14,142,126,0.08);
+  border: 1px solid rgba(14,142,126,0.25);
+  color: #0A6E5C;
+}
+.outcome-contract {
+  background: rgba(216,90,48,0.08);
+  border: 1px solid rgba(216,90,48,0.25);
+  color: #993C1D;
+}
+.outcome-ambiguous {
+  background: rgba(38,128,194,0.08);
+  border: 1px solid rgba(38,128,194,0.25);
+  color: #185FA5;
+}
+
+.chart-footer {
+  padding: 12px 32px 16px;
+  border-top: 1px solid var(--border-light);
+  font-size: 11px;
+  color: var(--text-tertiary);
+  line-height: 1.7;
+}
+.chart-footer em {
+  font-style: normal;
+  color: var(--text-secondary);
+}
+
+.page-title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.page-subtitle {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+@media print {
+  body { padding: 0.5cm; background: #fff; }
+  .chart-container, .reading-guide { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; margin-bottom: 1.5cm; }
+}
+
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+:root {
+  --warm: #D85A30;
+  --purple: #7B2D8E;
+  --blue: #2680C2;
+  --teal: #0E8E7E;
+  --gold: #C6952B;
+  --bg: #FAFAF7;
+  --card: #fff;
+  --text-1: #1a1a18;
+  --text-2: #4a4a46;
+  --text-3: #8a8a84;
+  --border: rgba(0,0,0,0.07);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+
+.portrait-page {
+  width: 1200px;
+  min-height: 820px;
+  margin: 2rem auto;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  padding: 36px 40px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.portrait-page-title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+.portrait-page-sub {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-3);
+  margin-bottom: 24px;
+}
+
+/* --- 主布局：左-中-右 --- */
+.main-grid {
+  display: grid;
+  grid-template-columns: 1fr 200px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* --- 中间人物 --- */
+.center-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 10px;
+}
+.figure-wrap {
+  position: relative;
+  width: 140px;
+  height: 280px;
+  margin-bottom: 16px;
+}
+.figure-svg {
+  width: 100%;
+  height: 100%;
+}
+.center-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+.center-stat {
+  font-size: 11px;
+  color: var(--text-3);
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* --- 维度卡片 --- */
+.dim-card {
+  border-radius: 10px;
+  padding: 14px 16px 12px;
+  margin-bottom: 14px;
+  position: relative;
+}
+.dim-card h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dim-card h3 .icon {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #fff;
+  flex-shrink: 0;
+}
+.dim-card .quote {
+  font-size: 11px;
+  color: var(--text-2);
+  line-height: 1.65;
+  margin-bottom: 5px;
+  padding-left: 10px;
+  border-left: 2px solid var(--border);
+  position: relative;
+}
+.dim-card .quote .src {
+  color: var(--text-3);
+  font-size: 10px;
+}
+.dim-card .note {
+  font-size: 10.5px;
+  color: var(--text-3);
+  line-height: 1.6;
+  margin-top: 6px;
+  font-style: italic;
+}
+
+/* 颜色主题 */
+.dim-body { background: #FFF5F0; }
+.dim-body h3 { color: #B8432A; }
+.dim-body .quote { border-left-color: rgba(216,90,48,0.3); }
+
+.dim-emotion { background: #F5F0FA; }
+.dim-emotion h3 { color: #6A2580; }
+.dim-emotion .quote { border-left-color: rgba(123,45,142,0.3); }
+
+.dim-social { background: #EFF7FF; }
+.dim-social h3 { color: #1C6CA8; }
+.dim-social .quote { border-left-color: rgba(38,128,194,0.3); }
+
+.dim-family { background: #FFF8EE; }
+.dim-family h3 { color: #A67520; }
+.dim-family .quote { border-left-color: rgba(198,149,43,0.3); }
+
+.dim-online { background: #EEFAF8; }
+.dim-online h3 { color: #0A7568; }
+.dim-online .quote { border-left-color: rgba(14,142,126,0.3); }
+
+.dim-future { background: #F8F6EE; }
+.dim-future h3 { color: #5A5230; }
+.dim-future .quote { border-left-color: rgba(100,90,50,0.3); }
+
+/* 底部注释 */
+.footer-note {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 10.5px;
+  color: var(--text-3);
+  line-height: 1.7;
+  text-align: center;
+}
+
+@media print {
+  body { background: #fff; }
+  .portrait-page { box-shadow: none; margin: 0; border-radius: 0; width: 100%; }
+}
+
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+:root {
+  --bg: #FAFAF7;
+  --card: #fff;
+  --text-1: #1a1a18;
+  --text-2: #4a4a46;
+  --text-3: #8a8a84;
+  --border: rgba(0,0,0,0.07);
+  --accent: #B85042;
+  --accent-light: #F5EBE8;
+  --teal: #0E8E7E;
+  --teal-light: #E8F5F3;
+  --gold: #8B7435;
+  --gold-light: #F7F3E8;
+  --purple: #6A2580;
+  --purple-light: #F3EBF6;
+  --blue: #1C6CA8;
+  --blue-light: #EBF3FA;
+  --slate: #4A5568;
+  --slate-light: #F0F1F3;
+  --green: #2D6A4F;
+  --green-light: #E8F4ED;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+
+
+.themes-page {
+  width: 1200px;
+  margin: 2rem auto;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  padding: 36px 44px 28px;
+  position: relative;
+}
+.themes-page-header {
+  text-align: center;
+  margin-bottom: 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.themes-page-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.themes-page-header p {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* 主题卡片网格 */
+.themes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.theme-card {
+  border-radius: 10px;
+  padding: 16px 18px 14px;
+  position: relative;
+  overflow: hidden;
+}
+.theme-card .num {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 28px;
+  font-weight: 700;
+  opacity: 0.08;
+  line-height: 1;
+}
+.theme-card h3 {
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.theme-card h3 .icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #fff;
+  flex-shrink: 0;
+}
+.theme-card .finding {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+.theme-card .quotes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.theme-card .q {
+  font-size: 10.5px;
+  color: var(--text-2);
+  line-height: 1.55;
+  padding: 3px 0 3px 9px;
+  border-left: 2px solid;
+  opacity: 0.85;
+}
+.theme-card .q .src {
+  color: var(--text-3);
+  font-size: 9.5px;
+}
+
+/* 七种主题的颜色 */
+.t-homeland { background: var(--accent-light); }
+.t-homeland h3 { color: var(--accent); }
+.t-homeland .q { border-left-color: rgba(184,80,66,0.3); }
+
+.t-disillusion { background: var(--purple-light); }
+.t-disillusion h3 { color: var(--purple); }
+.t-disillusion .q { border-left-color: rgba(106,37,128,0.3); }
+
+.t-independence { background: var(--teal-light); }
+.t-independence h3 { color: var(--teal); }
+.t-independence .q { border-left-color: rgba(14,142,126,0.3); }
+
+.t-rules { background: var(--slate-light); }
+.t-rules h3 { color: var(--slate); }
+.t-rules .q { border-left-color: rgba(74,85,104,0.3); }
+
+.t-unexpected { background: var(--gold-light); }
+.t-unexpected h3 { color: var(--gold); }
+.t-unexpected .q { border-left-color: rgba(139,116,53,0.3); }
+
+.t-future { background: var(--blue-light); }
+.t-future h3 { color: var(--blue); }
+.t-future .q { border-left-color: rgba(28,108,168,0.3); }
+
+/* 第七个主题：跨两列，特殊处理 */
+.t-hope {
+  grid-column: 1 / -1;
+  background: linear-gradient(135deg, #F8F6EE 0%, #EFF7F0 100%);
+  border: 1px solid rgba(45,106,79,0.15);
+}
+.t-hope h3 { color: var(--green); }
+.t-hope .q { border-left-color: rgba(45,106,79,0.3); }
+.t-hope .hope-quotes {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+}
+.t-hope .hope-q {
+  font-size: 12px;
+  color: var(--green);
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+  padding: 8px 10px;
+  background: rgba(255,255,255,0.6);
+  border-radius: 6px;
+}
+.t-hope .hope-q .src {
+  display: block;
+  font-size: 9.5px;
+  color: var(--text-3);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.footer-note {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 10px;
+  color: var(--text-3);
+  line-height: 1.7;
+  text-align: center;
+}
+
+@media print {
+  body { background: #fff; }
+  .themes-page { box-shadow: none; margin: 0; border-radius: 0; width: 100%; }
+}
+
+@media print{body{background:#fff;}.hero,.closing{color:#000;background:#eee;}.nav-bar{display:none;}}
+</style>
+</head>
+<body>
+
+<div class="nav-bar">
+<a class="nav-dot" href="#hero" title="开篇"></a>
+<a class="nav-dot" href="#s1" title="县域背景"></a>
+<a class="nav-dot" href="#s2" title="青少年画像"></a>
+<a class="nav-dot" href="#s3" title="成长历程"></a>
+<a class="nav-dot" href="#s4" title="内心世界"></a>
+<a class="nav-dot" href="#s5" title="毕业回看"></a>
+</div>
+
+<section class="hero" id="hero">
+<div class="container">
+<h1>县域青少年成长观察</h1>
+<p class="sub">基于PEER研究的发现</p>
+<div class="qbox">
+公益组织怎么支持学生发展？<br>在城镇化变局中（<strong>春假 · 双休 · 户籍制度放开</strong>），<br>支持体系是否要更新，是否有新的介入可能性？
+</div>
+</div>
+</section>
+
+
+<!-- ===== PART 1: 县域宏观背景 ===== -->
+<section class="sec" id="s1">
+<div class="container">
+<div class="sec-head">
+<div class="sec-num" style="background:var(--slate)">01</div>
+<div><div class="sec-title">县域宏观背景</div><div class="sec-sub">A县与B县 · 2024年 · 同属大湘西地区的两个典型山区县</div></div>
+</div>
+
+<div class="insight" style="border-left-color:var(--slate);margin-bottom:18px;">
+<strong>为什么要看这些数字？</strong> 经济结构决定了就业机会在哪里（县城还是县外），城镇化率决定了孩子的求学路径有多长，财政自给率决定了公共服务能投入多少，人均收入决定了家庭能为教育支付多少。这些数字的背后，是每一个县中学生的日常。
+</div>
+
+<!-- ===== A县 ===== -->
+<h3 style="font-size:15px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px;"><span style="background:var(--slate);color:#fff;padding:2px 10px;border-radius:4px;font-size:12px;">A县</span> 经济与人口</h3>
+
+<div class="stat-row">
+<div class="stat-card"><div class="big" style="color:var(--slate)">218.9亿</div><div class="label">GDP<br><span style="font-size:9px;color:var(--accent)">≈ 长沙县（2133亿）的 1/10</span></div></div>
+<div class="stat-card"><div class="big" style="color:var(--accent)">4.4万</div><div class="label">人均GDP<br><span style="font-size:9px">长沙县14.7万的 30%</span></div></div>
+<div class="stat-card"><div class="big" style="color:var(--teal)">45.0%</div><div class="label">城镇化率<br><span style="font-size:9px">全国67%·湖南62%的约⅔</span></div></div>
+<div class="stat-card"><div class="big" style="color:var(--warm)">-1.52‰</div><div class="label">人口自然增长率<br><span style="font-size:9px">死亡率 > 出生率</span></div></div>
+</div>
+
+<div class="grid-2">
+<div class="box">
+<h4>产业结构：16 : 38 : 46</h4>
+<div style="display:flex;height:22px;border-radius:4px;overflow:hidden;margin-bottom:6px;">
+<div style="flex:16;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff">一产16%</div>
+<div style="flex:38;background:var(--warm);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff">二产38%</div>
+<div style="flex:46;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff">三产46%</div>
+</div>
+<p style="font-size:10.5px;color:var(--text-2);line-height:1.6;">第二产业（工矿、电子信息）仍占近四成，是县域经济的核心支撑。就业机会集中于县城及产业园区，<strong>农村劳动力必须向县域外转移</strong>，从而产生大量留守儿童和随迁子女。</p>
+</div>
+<div class="box">
+<h4>收入与财政</h4>
+<div class="item"><span>人均可支配收入</span><span class="val">22,452元</span></div>
+<div class="item"><span>　城镇居民</span><span class="val">33,053元</span></div>
+<div class="item"><span>　农村居民</span><span class="val">16,213元</span></div>
+<div class="item" style="margin-top:4px;padding-top:4px;border-top:1px dashed var(--border);font-size:10px;color:var(--text-3)"><span>参照：长沙县居民57,852元 · 湖南全省37,679元</span></div>
+<div class="item" style="margin-top:6px;padding-top:4px;border-top:1px dashed var(--border);"><span>财政收入 / 支出</span><span class="val">14.28亿 / 47.47亿</span></div>
+<div class="item"><span>财政自给率</span><span class="val" style="color:var(--accent)">30%</span></div>
+<p style="font-size:10px;color:var(--text-3);margin-top:4px;line-height:1.5;">即每花100元，有70元来自上级转移支付。县级政府的教育、医疗等公共服务高度依赖中央和省级财政——教育是最大的单项支出。</p>
+</div>
+</div>
+
+<!-- ===== B县 ===== -->
+<h3 style="font-size:15px;font-weight:700;margin:20px 0 12px;display:flex;align-items:center;gap:8px;"><span style="background:var(--purple);color:#fff;padding:2px 10px;border-radius:4px;font-size:12px;">B县</span> 经济与人口</h3>
+
+<div class="stat-row">
+<div class="stat-card"><div class="big" style="color:var(--purple)">126.2亿</div><div class="label">GDP<br><span style="font-size:9px">≈ 长沙县的 6%</span></div></div>
+<div class="stat-card"><div class="big" style="color:var(--accent)">3.4万</div><div class="label">人均GDP<br><span style="font-size:9px">长沙县14.7万的 23%</span></div></div>
+<div class="stat-card"><div class="big" style="color:var(--warm)">8.65万</div><div class="label">户籍与常住人口差额<br><span style="font-size:9px">≈19%人口常年在外务工</span></div></div>
+<div class="stat-card"><div class="big" style="color:var(--teal)">93.2%</div><div class="label">少数民族人口比例<br><span style="font-size:9px">典型少数民族聚居县</span></div></div>
+</div>
+
+<div class="grid-2">
+<div class="box">
+<h4>产业结构：15.8 : 16.2 : 68.0</h4>
+<div style="display:flex;height:22px;border-radius:4px;overflow:hidden;margin-bottom:6px;">
+<div style="flex:15.8;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff">一产16%</div>
+<div style="flex:16.2;background:var(--warm);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff">二产16%</div>
+<div style="flex:68;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff">三产68%</div>
+</div>
+<p style="font-size:10.5px;color:var(--text-2);line-height:1.6;">第三产业（旅游/服务业）占近七成，是县域经济的绝对主导。但<strong>工业仅占16%</strong>，经济结构相对单一。2024年全县接待游客365万人次，旅游收入46亿元。</p>
+</div>
+<div class="box">
+<h4>收入与财政</h4>
+<div class="item"><span>人均可支配收入</span><span class="val">17,494元</span></div>
+<div class="item"><span>　城镇居民</span><span class="val">23,575元</span></div>
+<div class="item"><span>　农村居民</span><span class="val">13,687元</span></div>
+<div class="item" style="margin-top:4px;padding-top:4px;border-top:1px dashed var(--border);font-size:10px;color:var(--text-3)"><span>全县均值不到湖南全省均值（37,679元）的一半</span></div>
+<div class="item" style="margin-top:6px;padding-top:4px;border-top:1px dashed var(--border);"><span>财政收入 / 支出</span><span class="val">7.41亿 / 54.36亿</span></div>
+<div class="item"><span>财政自给率</span><span class="val" style="color:var(--accent)">14%</span></div>
+<p style="font-size:10px;color:var(--text-3);margin-top:4px;line-height:1.5;">即每花100元，有86元来自上级转移支付。比A县更加依赖外部财政输入。本地产业税收极为有限，公共服务几乎完全靠"输血"维持。</p>
+</div>
+</div>
+
+<!-- ===== 教育分流 ===== -->
+<h3 style="font-size:15px;font-weight:700;margin:24px 0 12px;">两县教育布局与升学分流</h3>
+
+<div class="grid-2">
+<!-- A县教育 -->
+<div class="box">
+<h4 style="display:flex;align-items:center;gap:6px;"><span style="background:var(--slate);color:#fff;padding:1px 6px;border-radius:3px;font-size:10px;">A县</span> 教育分流</h4>
+<div style="text-align:center;padding:8px 0;font-size:11px;color:var(--text-2);">
+<div style="display:inline-block;background:#E8F5F3;border:1px solid rgba(14,142,126,0.2);border-radius:6px;padding:6px 14px;font-weight:500;color:var(--teal);">在校初中生 1.86万</div>
+<div style="margin:4px 0;color:#ccc;">↓ 普职比 ≈ 2.5:1</div>
+<div style="display:flex;gap:8px;justify-content:center;">
+<div style="background:var(--teal);color:#fff;border-radius:6px;padding:5px 10px;font-size:10px;font-weight:500;">普高 1.03万</div>
+<div style="background:#eee;border-radius:6px;padding:5px 10px;font-size:10px;">中职 0.41万</div>
+</div>
+<div style="margin:6px 0 0;color:#ccc;">↓</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center;margin-top:4px;">
+<div style="background:#E8F5F3;border-radius:4px;padding:5px;font-size:9.5px;line-height:1.4;"><strong>A县一中</strong><br>4018人 · 本科90%<br><span style="color:var(--text-3)">县城</span></div>
+<div style="background:#EFF3F8;border-radius:4px;padding:5px;font-size:9.5px;line-height:1.4;"><strong>A县二中</strong><br>2479人 · 本科约40%<br><span style="color:var(--text-3)">县城</span></div>
+<div style="background:#FFF8EE;border-radius:4px;padding:5px;font-size:9.5px;line-height:1.4;"><strong>A县六中</strong><br>≈2500人 · 本科约12%<br><span style="color:var(--text-3)">乡镇</span></div>
+<div style="background:#FFF8EE;border-radius:4px;padding:5px;font-size:9.5px;line-height:1.4;"><strong>A县七中</strong><br>≈1500人 · 本科约8%<br><span style="color:var(--text-3)">乡镇</span></div>
+</div>
+<div style="margin-top:6px;font-size:10px;color:var(--text-2);">全县高考3044人 · 本科上线1725人 · <strong>上线率56.6%</strong></div>
+</div>
+</div>
+<!-- B县教育 -->
+<div class="box">
+<h4 style="display:flex;align-items:center;gap:6px;"><span style="background:var(--purple);color:#fff;padding:1px 6px;border-radius:3px;font-size:10px;">B县</span> 教育分流</h4>
+<div style="text-align:center;padding:8px 0;font-size:11px;color:var(--text-2);">
+<div style="display:inline-block;background:#F3EBF6;border:1px solid rgba(123,45,142,0.2);border-radius:6px;padding:6px 14px;font-weight:500;color:var(--purple);">在校初中生 16,120人（毕业6320人）</div>
+<div style="margin:4px 0;color:#ccc;">↓ 普职比 ≈ 2.6:1 · 初升高录取率55.5%</div>
+<div style="display:flex;gap:8px;justify-content:center;">
+<div style="background:var(--purple);color:#fff;border-radius:6px;padding:5px 10px;font-size:10px;font-weight:500;">普高 3511人/年</div>
+<div style="background:#eee;border-radius:6px;padding:5px 10px;font-size:10px;">中职 1369人/年</div>
+</div>
+<div style="margin:6px 0 0;color:#ccc;">↓</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center;margin-top:4px;">
+<div style="background:#F3EBF6;border-radius:4px;padding:5px;font-size:9.5px;line-height:1.4;"><strong>B县一中</strong>（省级示范）<br>年招≈1300人 · 本科≈90%<br><span style="color:var(--text-3)">县城 · 承载41%普高生源</span></div>
+<div style="background:#EFF3F8;border-radius:4px;padding:5px;font-size:9.5px;line-height:1.4;"><strong>B县二中 / 三中</strong><br>本科约30-40%<br><span style="color:var(--text-3)">县城</span></div>
+</div>
+<div style="margin-top:6px;font-size:10px;color:var(--text-2);">2024年整体本科上线率 <strong>63%</strong></div>
+<div style="margin-top:2px;font-size:9.5px;color:var(--text-3);">招生与毕业数缺口1440人 → 部分生源流向市级高中</div>
+</div>
+</div>
+</div>
+
+<div style="background:var(--card);border-radius:8px;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,0.04);margin-bottom:14px;">
+<p style="font-size:10px;color:var(--text-3);line-height:1.6;">
+※ 本科上线率 ≠ 实际读本科的比例。部分上线考生选择复读、放弃或转向专科，实际就读本科人数会更低。<br>
+※ 各级在校生人数 ≠ 实际毕业人数，存在休学、退学等情况。A县六中、七中数据为基于公开信息的估算。
+</p>
+</div>
+
+<div class="insight" style="border-left-color:var(--slate)">
+<strong>两县共同特征：</strong>经济体量小（人均GDP仅为省内百强县的23-30%），人口净流出，城镇化率不到全国水平的三分之二，财政高度依赖转移支付。教育资源极度集中于县城"一中"——一中本科率90%，而乡镇高中仅8-12%。从村小到镇中到县高中的迁移链，是每个农村学生必须经历的城镇化。
+</div>
+
+<div class="sec-divider"></div>
+</div>
+</section>
+
+<!-- ===== PART 2: 青少年画像与校际差异 ===== -->
+<section class="sec" id="s2">
+<div class="container">
+<div class="sec-head">
+<div class="sec-num" style="background:var(--purple)">02</div>
+<div><div class="sec-title">县域青少年画像与校际差异</div><div class="sec-sub">定量问卷 N=1,434（县城一中 1,004 + 乡镇高中 430）· 高一学生 · 2024年</div></div>
+</div>
+
+<!-- 户籍与居住 -->
+<h3 style="font-size:13px;font-weight:600;margin-bottom:10px;">户籍与实际居住明显分离</h3>
+<div class="grid-2">
+<div class="box">
+<h4>户口类型</h4>
+<div class="bar-row"><div class="bar-label">农业户口</div><div class="bar-track"><div class="bar-fill" style="width:60.7%;background:var(--warm)">835（60.7%）</div></div></div>
+<div class="bar-row"><div class="bar-label">居民户口</div><div class="bar-track"><div class="bar-fill" style="width:28%;background:var(--blue)">386（28.1%）</div></div></div>
+<div class="bar-row"><div class="bar-label">非农业</div><div class="bar-track"><div class="bar-fill" style="width:11.3%;background:var(--teal)">156（11.3%）</div></div></div>
+</div>
+<div class="box">
+<h4>家庭常居地</h4>
+<div class="bar-row"><div class="bar-label">县城</div><div class="bar-track"><div class="bar-fill" style="width:57.4%;background:var(--blue)">815（57.4%）</div></div></div>
+<div class="bar-row"><div class="bar-label">农村</div><div class="bar-track"><div class="bar-fill" style="width:27.6%;background:var(--warm)">392（27.6%）</div></div></div>
+<div class="bar-row"><div class="bar-label">乡镇</div><div class="bar-track"><div class="bar-fill" style="width:14.9%;background:var(--teal)">212（14.9%）</div></div></div>
+</div>
+</div>
+<p style="font-size:10.5px;color:var(--text-3);margin:-8px 0 14px;line-height:1.5;">农业户口占六成，但常住县城的超过五成——大量农村户籍家庭已经"进城"，但户口没有跟着走。</p>
+
+<!-- SES -->
+<h3 style="font-size:13px;font-weight:600;margin-bottom:10px;">家庭社会经济地位（SES）整体偏低</h3>
+<div class="grid-3">
+<div class="box">
+<h4>家庭经济自评</h4>
+<div class="bar-row"><div class="bar-label">中等</div><div class="bar-track"><div class="bar-fill" style="width:72.7%;background:var(--blue)">1,028</div></div></div>
+<div class="bar-row"><div class="bar-label">比较困难</div><div class="bar-track"><div class="bar-fill" style="width:21.5%;background:var(--warm)">304</div></div></div>
+<div class="bar-row"><div class="bar-label">非常困难</div><div class="bar-track"><div class="bar-fill" style="width:3%;background:var(--accent)">42</div></div></div>
+<div class="bar-row"><div class="bar-label">比较富裕</div><div class="bar-track"><div class="bar-fill" style="width:2.7%;background:var(--teal)">38</div></div></div>
+<p style="font-size:9.5px;color:var(--text-3);margin-top:4px;">24.4%自评经济困难</p>
+</div>
+<div class="box">
+<h4>父亲最高学历</h4>
+<div class="bar-row"><div class="bar-label">初中及以下</div><div class="bar-track"><div class="bar-fill" style="width:54%;background:var(--warm)">763</div></div></div>
+<div class="bar-row"><div class="bar-label">高中/中专</div><div class="bar-track"><div class="bar-fill" style="width:20.2%;background:var(--blue)">286</div></div></div>
+<div class="bar-row"><div class="bar-label">大专及以上</div><div class="bar-track"><div class="bar-fill" style="width:7.7%;background:var(--teal)">109</div></div></div>
+<div class="bar-row"><div class="bar-label">不清楚</div><div class="bar-track"><div class="bar-fill" style="width:18.8%;background:var(--text-3)">266</div></div></div>
+<p style="font-size:9.5px;color:var(--text-3);margin-top:4px;">18.8%"不清楚父亲学历"</p>
+</div>
+<div class="box">
+<h4>母亲最高学历</h4>
+<div class="bar-row"><div class="bar-label">初中及以下</div><div class="bar-track"><div class="bar-fill" style="width:58%;background:var(--warm)">820</div></div></div>
+<div class="bar-row"><div class="bar-label">高中/中专</div><div class="bar-track"><div class="bar-fill" style="width:16.3%;background:var(--blue)">231</div></div></div>
+<div class="bar-row"><div class="bar-label">大专及以上</div><div class="bar-track"><div class="bar-fill" style="width:5.4%;background:var(--teal)">76</div></div></div>
+<div class="bar-row"><div class="bar-label">不清楚</div><div class="bar-track"><div class="bar-fill" style="width:20.9%;background:var(--text-3)">296</div></div></div>
+<p style="font-size:9.5px;color:var(--text-3);margin-top:4px;">母亲学历整体低于父亲</p>
+</div>
+</div>
+
+<!-- 家庭结构 -->
+<h3 style="font-size:13px;font-weight:600;margin:14px 0 10px;">家庭结构：代际共居普遍，留守情况显著</h3>
+<div class="stat-row">
+<div class="stat-card"><div class="big" style="color:var(--warm)">51.1%</div><div class="label">父亲不在家<br><span style="font-size:9px">745人</span></div></div>
+<div class="stat-card"><div class="big" style="color:var(--purple)">25.0%</div><div class="label">父母都不在家<br><span style="font-size:9px">364人</span></div></div>
+<div class="stat-card"><div class="big" style="color:var(--blue)">44.9%</div><div class="label">与祖辈同住<br><span style="font-size:9px">654人</span></div></div>
+<div class="stat-card"><div class="big" style="color:var(--teal)">83.0%</div><div class="label">非独生子女<br><span style="font-size:9px">1,210人</span></div></div>
+</div>
+<p style="font-size:10.5px;color:var(--text-3);margin:-6px 0 16px;line-height:1.5;">超过一半的学生父亲不在家、四分之一父母都不在家。这不只是"留守"的统计数字——它意味着日常无人讨论学业，遇到困难无人求助，志愿填报时无人提供信息。</p>
+
+<!-- 校际差异 -->
+<h3 style="font-size:14px;font-weight:600;margin:18px 0 10px;">心理发展指标的校际差异</h3>
+
+<div class="box" style="margin-bottom:14px;">
+<h4>四维度对比（百分制）· 县城一中（n=1,004）vs 乡镇高中（n=430）</h4>
+
+<div class="cmp-group">
+<div class="cmp-label">心理韧性 <span style="font-size:9px;color:var(--accent);font-weight:400">p&lt;0.001***, d=0.38（中等效应）</span></div>
+<div class="cmp-pair"><div class="cmp-school">县城一中</div><div class="cmp-track"><div class="cmp-fill" style="width:60.5%;background:var(--teal)">60.5</div></div></div>
+<div class="cmp-pair"><div class="cmp-school">乡镇高中</div><div class="cmp-track"><div class="cmp-fill" style="width:53.4%;background:rgba(14,142,126,0.45)">53.4</div></div></div>
+</div>
+
+<div class="cmp-group">
+<div class="cmp-label">社会支持 <span style="font-size:9px;color:var(--accent);font-weight:400">p&lt;0.001***, d=0.34（中等效应）</span></div>
+<div class="cmp-pair"><div class="cmp-school">县城一中</div><div class="cmp-track"><div class="cmp-fill" style="width:74.1%;background:var(--blue)">74.1</div></div></div>
+<div class="cmp-pair"><div class="cmp-school">乡镇高中</div><div class="cmp-track"><div class="cmp-fill" style="width:68.4%;background:rgba(38,128,194,0.45)">68.4</div></div></div>
+</div>
+
+<div class="cmp-group">
+<div class="cmp-label">公民参与 <span style="font-size:9px;color:var(--accent);font-weight:400">p=0.003**, d=0.18</span></div>
+<div class="cmp-pair"><div class="cmp-school">县城一中</div><div class="cmp-track"><div class="cmp-fill" style="width:59.6%;background:var(--purple)">59.6</div></div></div>
+<div class="cmp-pair"><div class="cmp-school">乡镇高中</div><div class="cmp-track"><div class="cmp-fill" style="width:55.8%;background:rgba(123,45,142,0.45)">55.8</div></div></div>
+</div>
+
+<div class="cmp-group">
+<div class="cmp-label">自我效能感 <span style="font-size:9px;color:var(--text-3);font-weight:400">p=0.01*, d=0.15（效应量小）</span></div>
+<div class="cmp-pair"><div class="cmp-school">县城一中</div><div class="cmp-track"><div class="cmp-fill" style="width:57.5%;background:var(--gold)">57.5</div></div></div>
+<div class="cmp-pair"><div class="cmp-school">乡镇高中</div><div class="cmp-track"><div class="cmp-fill" style="width:55.4%;background:rgba(198,149,43,0.45)">55.4</div></div></div>
+</div>
+</div>
+
+<div class="grid-2">
+<div class="box">
+<h4>两校背景特征对比</h4>
+<div class="item"><span></span><span style="font-size:10px"><strong>县城一中</strong> / <strong>乡镇高中</strong></span></div>
+<div class="item"><span>经济困难比例</span><span class="val">21% / 31%</span></div>
+<div class="item"><span>常住县城</span><span class="val">68% / 30%</span></div>
+<div class="item"><span>留守（父母都不在）</span><span class="val">24% / 29%</span></div>
+<div class="item"><span>隔代抚养</span><span class="val">41% / 55%</span></div>
+<p style="font-size:9.5px;color:var(--text-3);margin-top:6px;line-height:1.5;">乡镇高中学生面临更多结构性劣势——经济更困难、离家更远、更多由祖辈照护。</p>
+</div>
+<div class="box">
+<h4>背景变量与心理发展的相关性</h4>
+<div class="item" style="font-size:9.5px;color:var(--text-3);"><span>↑ = 正相关（该因素越高，指标得分越高）</span></div>
+<div class="item"><span>常居地（农村→县城）</span><span class="val" style="color:var(--teal)">效能↑*** 韧性↑*** 支持↑***</span></div>
+<div class="item"><span>经济条件</span><span class="val" style="color:var(--teal)">效能↑*** 韧性↑*** 支持↑***</span></div>
+<div class="item"><span>父亲学历</span><span class="val" style="color:var(--teal)">效能↑*** 韧性↑** 支持↑***</span></div>
+<div class="item"><span>留守状态</span><span class="val" style="color:var(--accent)">效能↓*** 支持↓*</span></div>
+<div class="item"><span>隔代抚养</span><span class="val" style="color:var(--accent)">效能↓*** 韧性↓*</span></div>
+<p style="font-size:9.5px;color:var(--text-3);margin-top:4px;line-height:1.5;">***p&lt;0.001 **p&lt;0.01 *p&lt;0.05</p>
+</div>
+</div>
+
+<div class="insight" style="border-left-color:var(--purple)">
+<strong>自我效能感是唯一校际差异最小的指标</strong>（效应量仅0.15）——学生对"我能解决问题"的信念并未因学校不同而显著分化。差异主要体现在外部支持网络和关系上。乡镇高中学生的内在资源（信念、意志力）并不比县城学生差，缺的是<strong>围绕他们的支持结构</strong>——这恰恰是公益介入最有可能发挥作用的层面。
+</div>
+
+<div class="sec-divider"></div>
+</div>
+</section>
+
+
+<!-- ===== PART 3: 成长历程图 ===== -->
+<section class="sec charts-section" id="s3">
+<div class="container">
+<div class="sec-head">
+<div class="sec-num" style="background:var(--blue)">03</div>
+<div><div class="sec-title">四位学生的成长历程</div><div class="sec-sub">2-3年追踪研究 · 家在农村 / 家在县城 / 有流动经历 · 社会支持来源与主体性空间的变化</div></div>
+</div>
+</div>
+
+
+<p class="page-title">县镇学生成长历程图</p>
+<p class="page-subtitle">四位学生的成长轨迹 · 社会支持来源与主体性空间的变化</p>
+
+<!-- ============================================================ -->
+<!-- 全局阅读提示 -->
+<!-- ============================================================ -->
+<div class="reading-guide">
+  <h2>阅读提示</h2>
+  <p><strong>纵轴：</strong>中线上方为学生感受到<strong>被支持、被激发、"成为自己"的空间被拓展</strong>的事件；中线下方为感受到<strong>被压制、被忽视、空间被收缩</strong>的事件。事件位置基于学生自身的叙述与感受，而非研究者的外部评判。</p>
+  <p><strong>横轴：</strong>时间维度，从学龄前到高考。每一列代表一个成长阶段。</p>
+  <p><strong>颜色编码：</strong>每个事件左侧的色条代表该事件主要涉及的社会支持来源。背景色代表该阶段的主要生活空间。</p>
+  <p><strong>灰度事件：</strong>部分事件具有双面性（如网络社交既是情感出口也是对线下关系的替代；父亲送饭既是关爱也可能替代了独立性），以半透明标注，保留这种灰度而不强行归类。</p>
+
+  <div class="legend-row">
+    <span class="legend-item"><span class="legend-dot" style="background:var(--c-family)"></span>家庭</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--c-school)"></span>学校/老师</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--c-peers)"></span>朋辈同伴</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--c-online)"></span>网络生活</span>
+    <span class="legend-item"><span class="legend-dot" style="background:var(--c-external)"></span>外部支持</span>
+    <span class="legend-divider"></span>
+    <span class="legend-item"><span class="legend-loc-block" style="background:var(--bg-rural)"></span>农村</span>
+    <span class="legend-item"><span class="legend-loc-block" style="background:var(--bg-town)"></span>乡镇</span>
+    <span class="legend-item"><span class="legend-loc-block" style="background:var(--bg-county)"></span>县城</span>
+    <span class="legend-item"><span class="legend-loc-block" style="background:var(--bg-other)"></span>跨省（浙江）</span>
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 蒙竞成 (粟善科) -->
+<!-- ============================================================ -->
+<div class="chart-container">
+  <div class="chart-header">
+    <div class="chart-title">蒙竞成 · C县中学 · 男 · 侗族</div>
+    <div class="chart-subtitle">家在农村 · 9个月起由奶奶抚养 · 父母在广州务工 · 物化生 · 高考377分</div>
+  </div>
+
+  <div class="timeline">
+    <div class="axis-labels">
+      <div class="axis-top"><span>▲ 拓展</span></div>
+      <div class="axis-bottom"><span>▼ 收缩</span></div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">学龄前—小学低年级<span class="stage-location">P镇·G村 → P镇</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-rural)"></div>
+        <div class="events-positive">
+          <div class="event event-school">一二年级全班成绩最好，"那时候成绩很好"</div>
+          <div class="event event-family ambiguous">奶奶照护日常起居，"奶奶带大的"</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-family">9个月起父母去广州务工，此后未长期共同生活</div>
+          <div class="event event-family">爷爷去世，"走的时候我还不太懂事"</div>
+          <div class="event event-peers">二年级起被校园欺凌，持续至五年级</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">小学中高年级<span class="stage-location">P镇（镇上小学·寄宿）</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-town)"></div>
+        <div class="events-positive">
+          <div class="event event-peers">结识发小，开始有好友</div>
+          <div class="event event-online">听到Beyond乐队，"一发不可收拾"——精神认同的起点</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-school">三年级转到镇上小学，继续寄宿</div>
+          <div class="event event-family">父母在广州，"不知道他们做什么工作"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">初中<span class="stage-location">C县城（民族中学·寄宿）</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-county)"></div>
+        <div class="events-positive">
+          <div class="event event-peers">变成"社牛"，整活在年级出名</div>
+          <div class="event event-school">音乐课找到表达空间，爱唱歌</div>
+          <div class="event event-online">入坑猫鼠游戏，线上社交圈开始扩展</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-family">"说什么她（奶奶）都不一定知道"，无法对话学业</div>
+          <div class="event event-school">成绩开始下滑</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">高一—高二<span class="stage-location">C县城（C县中学·寄宿）</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-county)"></div>
+        <div class="events-positive">
+          <div class="event event-online">线上交到5批网友，"有人陪我玩就行"</div>
+          <div class="event event-online">Beyond成为持续的精神寄托，"失落时听，开心时也听"</div>
+          <div class="event event-school">唱歌比赛出名，社团之夜表演</div>
+          <div class="event event-external ambiguous">接触PEER空间，偶尔去玩</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-school">成绩跌至班级倒数，"没啥学下去的欲望"</div>
+          <div class="event event-online">网恋两年半，发现对方是男性</div>
+          <div class="event event-family">父母仍在广州，沟通极少；"不说，跟碧楼（网友）吧"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">高三→高考<span class="stage-location">C县城</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-county)"></div>
+        <div class="events-positive">
+          <div class="event event-school">唱歌比赛第二名；社团之夜仍是"最高光时刻"</div>
+          <div class="event event-peers">好友一起参加百日誓师、毕业典礼</div>
+          <div class="event event-online">花365元买志愿VIP + 豆包AI查专业</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-school">百日誓师时躲在厕所观看</div>
+          <div class="event event-family">志愿填报时父母无法提供信息支持</div>
+          <div class="event event-online ambiguous">VIP+AI提供了信息，但无人帮助解读和判断</div>
+        </div>
+        <div class="outcome-box outcome-ambiguous">
+          <strong>377分</strong>（刚过C区二本线）<br>
+          三年始终"想做音乐"→但"只能当副业"→主填医学（因赚钱）<br>
+          "哪个学校学费便宜考哪个""不知道学什么专业"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-footer">
+    <em>蒙竞成：</em>从村小到镇上到县城，完整经历了城镇化迁移链。家庭支持线几乎全在中线下方——不是因为家人不爱他，而是奶奶的照护能力与学业世界之间存在结构性的断裂。他的"扩展"主要发生在两个维度：线上（Beyond、网友）和唱歌（学校舞台）。这两条线始终没有被任何制度性力量接住——没有人帮他把"想做音乐"变成一个可操作的方向。志愿填报时，他用365元买了VIP和AI，独自面对信息洪流。
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 杨乐乐 (张艳) -->
+<!-- ============================================================ -->
+<div class="chart-container">
+  <div class="chart-header">
+    <div class="chart-title">杨乐乐 · A县一中 · 女 · 苗族</div>
+    <div class="chart-subtitle">父亲外出务工 · 母亲本地工厂 · 弟弟（小7岁）· 物生地 · 高考超本科线15分</div>
+  </div>
+
+  <div class="timeline">
+    <div class="axis-labels">
+      <div class="axis-top"><span>▲ 拓展</span></div>
+      <div class="axis-bottom"><span>▼ 收缩</span></div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">学龄前<span class="stage-location">贵州外婆家 → Y村</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-rural)"></div>
+        <div class="events-positive">
+          <div class="event event-family">3-6岁与爷爷奶奶在Y村，"调皮、快乐"</div>
+          <div class="event event-school">学前班20人，每次考第一，"对学习产生了兴趣和优越感"</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-family">8个月被送到贵州外婆家，父母在广东打工</div>
+          <div class="event event-family">爷爷残疾、奶奶聋哑——照护者自身有困难</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">小学<span class="stage-location">X镇（镇上小学）</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-town)"></div>
+        <div class="events-positive">
+          <div class="event event-family">妈妈回家不再外出打工，开始照顾姐弟</div>
+          <div class="event event-peers">交到几个好朋友，慢慢适应</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-family">妈妈"性格暴躁，对我要求很严厉，从小就很怕她"</div>
+          <div class="event event-peers">感受到乡下与镇上孩子的落差——攀比、小团体</div>
+          <div class="event event-school">数学不好，被同学说"很笨"→自卑</div>
+          <div class="event event-family">广东一个月三次遇险（溺水/刀伤/高烧）</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">初中<span class="stage-location">X镇（公办初中）</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-town)"></div>
+        <div class="events-positive">
+          <div class="event event-peers">性格"大大咧咧、男孩子气"，交到邻居好友</div>
+          <div class="event event-external">初三参加PEER挚行伴夏夏令营，加了志愿者联系方式</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-family">与妈妈频繁争吵——吃饭、消费观、"斤斤计较"</div>
+          <div class="event event-peers">被女生霸凌：揪进寝室关门逼道歉</div>
+          <div class="event event-school">公办初中"风气不好"，很多同学"在混"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">高一—高二<span class="stage-location">A县城（A县一中·寄宿）</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-county)"></div>
+        <div class="events-positive">
+          <div class="event event-family">给妈妈写长信→母女关系开始"和解"</div>
+          <div class="event event-peers">交到同桌——"互补型朋友"，三年从未争吵</div>
+          <div class="event event-online">B站自学数学物理（耶速、黄夫人）</div>
+          <div class="event event-school">从弘慧班转平行班，"找到适合自己的环境"</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-school">进弘慧班后自卑，"跟不上他们的节奏"</div>
+          <div class="event event-school">学校频发自杀事件——"那段时间特别恐怖"</div>
+          <div class="event event-family">去广东深圳参观→强烈自卑感，"落差感有那么大"</div>
+          <div class="event event-school">物生地选科，后发现"专业覆盖率"被高估</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">高三→高考<span class="stage-location">A县城</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-county)"></div>
+        <div class="events-positive">
+          <div class="event event-peers">同桌是最重要的情感支持——"赶走我的孤独和不开心"</div>
+          <div class="event event-school">主动找心理老师（2-3周），"主要是有一个倾诉对象"</div>
+          <div class="event event-online ambiguous">对抖音情感博主批判性反思："它只会引起共鸣，不给解决方案"</div>
+          <div class="event event-online ambiguous">和妈妈一起看短剧、"无脑爽文"——共同的放松方式</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-family">消费观冲突→心理低谷主因："他们嫌我花钱多，用钱去说我的成绩"</div>
+          <div class="event event-family">父母看网上信息说"读大学也找不到工作，叫我快出去打工"</div>
+          <div class="event event-school">数学始终是弱项，"从初中到高中一直是数学老师的关注对象"</div>
+        </div>
+        <div class="outcome-box outcome-contract">
+          <strong>超本科线15分</strong><br>
+          高一"想学心理学/新闻学/去沿海" → 高三"什么都不想学，听家长的"<br>
+          核心隐喻：<em>"驴被牵引绳牵着走沙漠，寻找绿洲……钥匙握在自己手里"</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-footer">
+    <em>杨乐乐：</em>对自身处境有清醒的反思能力（"驴—绿洲"隐喻、对情感博主的批判、对家庭压力-支持双重性的理解），但经济约束和信息真空使得她的行动空间极为有限。心理老师提供了短暂的倾诉出口（2-3周），但志愿填报时"主要就是自己做决定"，家人"也不太了解这些"。
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 周暄和 (黄薇如) -->
+<!-- ============================================================ -->
+<div class="chart-container">
+  <div class="chart-header">
+    <div class="chart-title">周暄和 · A县一中 · 女</div>
+    <div class="chart-subtitle">双胞胎姐姐 · 父母初二离婚，父亲再婚 · 家在县城（走读）· 物生地 · 家庭条件较好</div>
+  </div>
+
+  <div class="timeline">
+    <div class="axis-labels">
+      <div class="axis-top"><span>▲ 拓展</span></div>
+      <div class="axis-bottom"><span>▼ 收缩</span></div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">学龄前—小学低年级<span class="stage-location">A县城（北岸）</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-county)"></div>
+        <div class="events-positive">
+          <div class="event event-family">妈妈是唯一安全感来源，"只要离开妈妈直接哭"</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-family">双胞胎分开带→被外婆"扔回"奶奶家→奶奶偏爱妹妹</div>
+          <div class="event event-family">"经常被奶奶打……打了之后我就哭了，给妈妈打电话"</div>
+          <div class="event event-peers">"性格软弱被男生欺负，捡个橡皮擦会给你头摁在地上"</div>
+          <div class="event event-family">"从小被灌输你是姐姐你要让"——只差2分钟</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">小学中高年级<span class="stage-location">A县城</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-county)"></div>
+        <div class="events-positive">
+          <div class="event event-family">妈妈带她参加各种活动——"直接抱上台"</div>
+          <div class="event event-family">"妈妈每天跟我说一句'你是最棒的'"</div>
+          <div class="event event-school">评语从"文静的小女孩"变为"活泼开朗积极向上"</div>
+          <div class="event event-family ambiguous">大量兴趣试错：笛子/钢琴/画画/民族舞→拉丁舞</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-family">"姐姐必须让妹妹"持续——偷学跳舞被妹妹说漏嘴，爸爸只怪她</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">初中<span class="stage-location">A县城（S中学·寄宿）</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-county)"></div>
+        <div class="events-positive">
+          <div class="event event-peers">初一"放飞自我"——无法无天地开心，对所有人好</div>
+          <div class="event event-school">成为年级干部，组织各种活动</div>
+          <div class="event event-peers">形成核心朋友团（"四个姐妹"，两男两女）</div>
+          <div class="event event-external">初三参加PEER夏令营，认识大学生志愿者</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-family">初二父母正式离婚——"突然失去非常细致的关爱"</div>
+          <div class="event event-school">初中数学老师严重体罚——"手上被抽了三条……紫了两天"</div>
+          <div class="event event-family ambiguous">爸爸"没有特别认真带过我们"——生病时找不到人</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">高一—高二<span class="stage-location">A县城（A县一中·走读）</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-county)"></div>
+        <div class="events-positive">
+          <div class="event event-school">高一喜欢平行班氛围——"男女均衡，班主任管得松"</div>
+          <div class="event event-external">PEER冬旅人TED演讲/领导力大赛进决赛/音乐社社长</div>
+          <div class="event event-family ambiguous">给妈妈写信→妈妈"突变"为鼓励式教育</div>
+          <div class="event event-peers ambiguous">高二找到舒适圈，"4人小组每天在传纸条安慰彼此"</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-school">分到实验班不适应——班主任"下马威"，座位按成绩选</div>
+          <div class="event event-peers">谣言风波——"裸泳""外号"，喜欢的男生喊出外号→"当场崩溃"</div>
+          <div class="event event-family">"所有的希望全在我"——妹妹是艺术生，家人只压我</div>
+          <div class="event event-peers">与最好的朋友"互相吃醋"；与曹环绝交</div>
+          <div class="event event-family ambiguous">爸爸再婚；高二"那段时间没人聊我的未来"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">高三→高考<span class="stage-location">A县城</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-county)"></div>
+        <div class="events-positive">
+          <div class="event event-family">爸爸每天5点起做饭送饭、开车送到教学楼下</div>
+          <div class="event event-peers">核心朋友圈固定5人，一起规划毕业旅行</div>
+          <div class="event event-peers">学会"从需要朋友→适应一个人"</div>
+          <div class="event event-online">追星seventeen——"精神上的动力，简单的快乐方式"</div>
+          <div class="event event-external">参加PEER E计划、社探营——"PEER真的好温暖"</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-family ambiguous">专业选择听家里安排——"家人更希望稳定，一毕业就有工作"</div>
+          <div class="event event-peers ambiguous">"小丑面具"反思：不展示愤怒，不展示不公平感</div>
+        </div>
+        <div class="outcome-box outcome-ambiguous">
+          <strong>财务管理/会计</strong>（家人安排）· 只报长沙<br>
+          想做策划/管理/社交媒体 → 被劝退 → "看分选大学"<br>
+          <em>"永远在期待下一次……只要没发生的事情都是希望"</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-footer">
+    <em>周暄和：</em>全程生活在县城，家庭条件较好，拥有高密度的社会支持（爸爸的日常照护、妈妈的情感鼓励、稳定的朋友圈、深度参与PEER）。但她的专业选择仍是由家人主导——高密度的支持主要指向"情感安全"和"活动参与"，而非"帮助她建立对职业未来的具体想象"。她的"小丑面具"反思和"不展示负面情绪"的模式提示：即使在充沛的支持网络中，表达脆弱和主张自己的需求仍然是困难的。
+  </div>
+</div>
+
+
+<!-- ============================================================ -->
+<!-- 黄然 -->
+<!-- ============================================================ -->
+<div class="chart-container">
+  <div class="chart-header">
+    <div class="chart-title">黄然 · E县一中 · 女 · 汉族</div>
+    <div class="chart-subtitle">在浙江出生长大 · 初三中考后回贵州读高中 · 父母在浙江务工 · 物化生·重点班 · 成绩优异</div>
+  </div>
+
+  <div class="timeline">
+    <div class="axis-labels">
+      <div class="axis-top"><span>▲ 拓展</span></div>
+      <div class="axis-bottom"><span>▼ 收缩</span></div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">小学（在浙江）<span class="stage-location">浙江T镇（镇中心小学）</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-other)"></div>
+        <div class="events-positive">
+          <div class="event event-family">与父母一起生活，妈妈辅导语文数学启蒙</div>
+          <div class="event event-school">四年级考入年级前10，"老师特别鼓励我，后来就一直好下去"</div>
+          <div class="event event-school">六年级毕业考成绩好，老师带她去家访、请吃饭</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-peers">"小时候朋友挺少的，要好的只有一两个"；小学比较内向</div>
+          <div class="event event-peers">四年级被同学伤过自尊心，"后来就忘了"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">初中（在浙江）<span class="stage-location">浙江T镇（镇初中）</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-other)"></div>
+        <div class="events-positive">
+          <div class="event event-school">初二期末考年级第一，"第一次超过一直是第一的同学"</div>
+          <div class="event event-school">中考第一名；科学160+，英语只扣4分</div>
+          <div class="event event-school">参加学校武术队学南拳，"感兴趣，想尝试一下"</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-school">初一分班考第三→分到三班而非"一班"，"有点失落"</div>
+          <div class="event event-school">初三期末没考好（第五），"以前太自信了"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">中考后的抉择<span class="stage-location">浙江 → 贵州E县</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background: linear-gradient(to right, var(--bg-other), var(--bg-county))"></div>
+        <div class="events-positive">
+          <div class="event event-family ambiguous">父母认为回贵州高考"政策更好"，亲戚都回来读了</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-family">"我志愿都填好了，然后我妈妈还是想让我回来，就把志愿给删了"</div>
+          <div class="event event-peers">"有点生气不开心，因为还是想跟自己的朋友在一起"</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">高一—高二<span class="stage-location">E县城（E县一中·寄宿）</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-county)"></div>
+        <div class="events-positive">
+          <div class="event event-school">班主任军训第一天私下鼓励："不要在意转回来的伤心"</div>
+          <div class="event event-school">进入重点班（小班），"氛围很卷"，老师目标定C9</div>
+          <div class="event event-peers">交到比浙江更多的朋友——"大家都很友好"</div>
+          <div class="event event-peers">成长画核心叙事："从小花变成大树——学会独立"</div>
+          <div class="event event-external">PEER管委会+友毅思；笔友（川大中文系学生）；借书</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-family">父母在浙江，"信号差、没有网"，通话内容有限</div>
+          <div class="event event-school">高二整体变难，"物理化学理解起来有点困难"；专注力下降</div>
+          <div class="event event-family ambiguous">父母"应该有期待，但没跟我说"——不施压也不提供具体信息</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="stage-label">高三（追踪截至此）<span class="stage-location">E县城</span></div>
+      <div class="stage-content">
+        <div class="stage-bg" style="background:var(--bg-county)"></div>
+        <div class="events-positive">
+          <div class="event event-school">老师推荐参加遵义数学建模比赛——"鼓励我看外面的世界"</div>
+          <div class="event event-school">成绩稳定全校前50、班级前10；目标600+</div>
+          <div class="event event-online">抖音搜数学辅导内容，"直接把干货给抖出来"</div>
+        </div>
+        <div class="center-line"></div>
+        <div class="events-negative">
+          <div class="event event-peers ambiguous">"好像没有什么动力"——学习靠"惯性"和"卷的氛围"</div>
+          <div class="event event-family ambiguous">"做什么无所谓，在那个地方更重要"——对职业方向仍模糊</div>
+        </div>
+        <div class="outcome-box outcome-ambiguous">
+          <strong>目标：好的大学、好的城市</strong><br>
+          想当老师或医生，"遇到过很多很好的老师，想像他们一样"<br>
+          <em>"去见一下更大的世界，退休再回来"——一个故乡，一个第二故乡</em>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-footer">
+    <em>黄然：</em>在浙江出生长大十几年，中考后被父母要求回贵州读高中——志愿被妈妈删掉是一个典型的"主体性空间被收缩"的节点。但回来后她迅速适应，遇到好的班主任和更有学习氛围的环境，"回头看应该是挺正确的"。她的成长画主题"从小花变成大树"指向的是独立——从什么都由父母代办，到一个人看病、买衣服、生活。她的学业极其优秀，但对未来职业方向的描述始终模糊（"不知道想干什么""在哪比做什么重要"），且学习动力主要来自惯性和环境氛围，而非清晰的内在驱动。她代表了一类"跨省流动→被迫回流"的学生：两个故乡之间的张力，既是资源也是撕裂。
+  </div>
+</div>
+
+
+<div class="container"><div class="insight" style="border-left-color:var(--blue)"><strong>核心发现：支持的密度 ≠ 支持的指向性。</strong>周暄和拥有最密集的支持网络，但专业选择仍由家人主导。蒙竞成几乎没有制度性支持，却独自用365元买了志愿VIP和AI。问题不在于"有没有人关心他们"，而在于<strong>关心是否指向了他们最需要的方向——帮助建立对自己未来的具体想象。</strong></div><div class="sec-divider"></div></div>
+</section>
+
+<!-- ===== PART 4: 学生内心世界 ===== -->
+<section class="sec portrait-section" id="s4">
+<div class="container">
+<div class="sec-head">
+<div class="sec-num" style="background:var(--warm)">04</div>
+<div><div class="sec-title">学生的内心与外部世界</div><div class="sec-sub">六维度综合画像 · 基于六位学生2-3年追踪访谈</div></div>
+</div>
+</div>
+
+
+<div class="portrait-page">
+  <p class="portrait-page-title">县中学生的内心与外部世界</p>
+  <p class="portrait-page-sub">基于六位县镇高中学生2-3年追踪访谈 · 综合画像</p>
+
+  <div class="main-grid">
+
+    <!-- ====== 左列 ====== -->
+    <div class="left-col">
+
+      <div class="dim-card dim-body">
+        <h3><span class="icon" style="background:var(--warm)">身</span> 身体与日常节奏</h3>
+        <div class="quote">"早自习下课后全都趴下了" <span class="src">— E县一中学生</span></div>
+        <div class="quote">"每天早6到晚9再加晚自习，真的超级累" <span class="src">— D县二中学生</span></div>
+        <div class="quote">"中午可能不吃饭或者只吃个饼" <span class="src">— D县二中学生</span></div>
+        <div class="quote">"高三以来大家都在熬夜学习到11:30" <span class="src">— A县一中学生</span></div>
+        <div class="quote">"宿舍风扇都没有……教室里是挂墙上的那种" <span class="src">— E县一中学生</span></div>
+        <div class="note">高三阶段普遍睡眠不足；部分学生因节奏不同跳过午饭；基础设施差异在寄宿生身上尤为明显。</div>
+      </div>
+
+      <div class="dim-card dim-emotion">
+        <h3><span class="icon" style="background:var(--purple)">心</span> 情绪与心理</h3>
+        <div class="quote">"没啥学下去的欲望" <span class="src">— C县中学学生</span></div>
+        <div class="quote">"那段时间特别恐怖"（指学校频发自杀事件） <span class="src">— A县一中学生</span></div>
+        <div class="quote">"经常想考差了怎么办……焦虑停留在分数上" <span class="src">— E县一中学生</span></div>
+        <div class="quote">焦虑自评 80/100 <span class="src">— A县一中学生</span></div>
+        <div class="quote">找心理老师2-3周，"主要是有一个倾诉对象" <span class="src">— A县一中学生</span></div>
+        <div class="quote">"不展示愤怒，不展示不公平感……什么事情从我嘴里讲出来都不会很严重" <span class="src">— A县一中学生</span></div>
+        <div class="note">焦虑普遍存在，但表达渠道有限。心理老师在部分学校可及但持续时间短；部分学生发展出"面具"策略——用幽默消解痛苦。</div>
+      </div>
+
+      <div class="dim-card dim-online">
+        <h3><span class="icon" style="background:var(--teal)">网</span> 网络生活</h3>
+        <div class="quote">"不说，跟碧楼（网友）吧" — 网友成为主要倾诉对象 <span class="src">— C县中学学生</span></div>
+        <div class="quote">B站自学数学物理（耶速、黄夫人） <span class="src">— A县一中学生</span></div>
+        <div class="quote">抖音搜数学题，"直接把干货抖出来" <span class="src">— E县一中学生</span></div>
+        <div class="quote">"它只会引起共鸣，不给解决方案"（对抖音情感博主的批判）<span class="src">— A县一中学生</span></div>
+        <div class="quote">追星seventeen——"精神上的动力，简单的快乐方式" <span class="src">— A县一中学生</span></div>
+        <div class="note">网络同时扮演学习工具、情感出口、精神寄托和社交替代品的角色。部分学生对网络信息有批判性反思，但在志愿填报等关键决策中缺乏线下支持来解读网络信息。</div>
+      </div>
+
+    </div>
+
+    <!-- ====== 中间人物 ====== -->
+    <div class="center-col">
+      <div class="figure-wrap">
+        <svg class="figure-svg" viewBox="0 0 140 280" xmlns="http://www.w3.org/2000/svg">
+          <!-- 简笔人物轮廓 -->
+          <circle cx="70" cy="38" r="22" fill="none" stroke="#888" stroke-width="1.5"/>
+          <!-- 身体 -->
+          <line x1="70" y1="60" x2="70" y2="155" stroke="#888" stroke-width="1.5"/>
+          <!-- 双臂 -->
+          <line x1="70" y1="85" x2="30" y2="120" stroke="#888" stroke-width="1.5"/>
+          <line x1="70" y1="85" x2="110" y2="120" stroke="#888" stroke-width="1.5"/>
+          <!-- 双腿 -->
+          <line x1="70" y1="155" x2="40" y2="220" stroke="#888" stroke-width="1.5"/>
+          <line x1="70" y1="155" x2="100" y2="220" stroke="#888" stroke-width="1.5"/>
+          <!-- 书包 -->
+          <rect x="52" y="68" width="36" height="28" rx="4" fill="none" stroke="#bbb" stroke-width="1" stroke-dasharray="3 2"/>
+          <!-- 内心波纹 -->
+          <circle cx="70" cy="110" r="12" fill="none" stroke="rgba(123,45,142,0.25)" stroke-width="1"/>
+          <circle cx="70" cy="110" r="20" fill="none" stroke="rgba(123,45,142,0.15)" stroke-width="1"/>
+          <circle cx="70" cy="110" r="28" fill="none" stroke="rgba(123,45,142,0.08)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="center-label">
+        一个县中学生<br>
+        <span style="font-weight:400;font-size:11px;color:var(--text-3)">ta在想什么？<br>ta在经历什么？</span>
+      </div>
+      <div class="center-stat">
+        样本来源<br>
+        A县·B县·C县·D县·E县<br>
+        6位学生 · 2-3年追踪<br>
+        <span style="display:inline-block;margin-top:6px;padding:3px 8px;background:#f4f4f0;border-radius:4px;font-size:10px;">留守 · 流动 · 寄宿<br>少数民族 · 走读</span>
+      </div>
+    </div>
+
+    <!-- ====== 右列 ====== -->
+    <div class="right-col">
+
+      <div class="dim-card dim-family">
+        <h3><span class="icon" style="background:var(--gold)">家</span> 家庭关系</h3>
+        <div class="quote">"不知道他们做什么工作" <span class="src">— C县中学学生（关于在广州的父母）</span></div>
+        <div class="quote">"说什么她都不一定知道"（奶奶无法对话学业）<span class="src">— C县中学学生</span></div>
+        <div class="quote">"也不知道要聊什么……家那边信号很差" <span class="src">— E县一中学生（与父母通话）</span></div>
+        <div class="quote">"读大学也找不到工作，叫我快出去打工" <span class="src">— A县一中学生（父母所言）</span></div>
+        <div class="quote">"所有的希望全在我"——妹妹是艺术生，家人只压我 <span class="src">— A县一中学生</span></div>
+        <div class="quote">"爸爸每天5点起做饭送饭、开车送到教学楼下" <span class="src">— A县一中学生</span></div>
+        <div class="note">家庭支持的形态差异极大：从"不在场"到"过度在场只聚焦成绩"到"日常照护但不涉及未来方向"。即使关系亲近，多数家庭仍无法在志愿填报等关键节点提供信息性支持。</div>
+      </div>
+
+      <div class="dim-card dim-social">
+        <h3><span class="icon" style="background:var(--blue)">友</span> 朋辈与社会交往</h3>
+        <div class="quote">"有人陪我玩就行" <span class="src">— C县中学学生</span></div>
+        <div class="quote">同桌是最重要的情感支持——"赶走我的孤独和不开心" <span class="src">— A县一中学生</span></div>
+        <div class="quote">"4人小组每天在传纸条安慰彼此" <span class="src">— A县一中学生</span></div>
+        <div class="quote">"交到比浙江更多的朋友" <span class="src">— E县一中学生</span></div>
+        <div class="quote">"失去一个真正的朋友比失恋更难过" <span class="src">— D县二中学生</span></div>
+        <div class="note">朋辈是高中阶段最重要的情感来源——同桌、室友、核心小团体构成日常的安全网。但友谊也脆弱，绝交、谣言、吃醋在多位学生的叙述中反复出现。</div>
+      </div>
+
+      <div class="dim-card dim-future">
+        <h3><span class="icon" style="background:#7A7240">未</span> 未来想象</h3>
+        <div class="quote">"想做音乐" → "只能当副业" → 主填医学（因赚钱）<span class="src">— C县中学学生</span></div>
+        <div class="quote">"想学心理学/新闻学" → "什么都不想学，听家长的" <span class="src">— A县一中学生</span></div>
+        <div class="quote">想做策划/社交媒体 → 被劝退 → 财务管理/会计 <span class="src">— A县一中学生</span></div>
+        <div class="quote">"做什么无所谓，在那个地方更重要" <span class="src">— E县一中学生</span></div>
+        <div class="quote">"哪个学校学费便宜考哪个" <span class="src">— C县中学学生</span></div>
+        <div class="quote">"驴被牵引绳牵着走沙漠，寻找绿洲……钥匙握在自己手里" <span class="src">— A县一中学生</span></div>
+        <div class="quote">"永远在期待下一次……只要没发生的事情都是希望" <span class="src">— A县一中学生</span></div>
+        <div class="note">未来想象普遍从高一到高三经历收缩：兴趣驱动的方向逐渐被"看分选学校""听家长的""学费便宜"替代。少数拥有姐姐等"信息桥梁"的学生能做出更具方向性的选择。但即使在收缩中，希望感始终存在。</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-note">
+    数据来源：PEER追踪研究 · 2023-2025 · A县 / C县 / D县 / E县六位学生的深度访谈。引文均为学生原话，已匿名处理。<br>
+    此图为综合画像而非个案呈现——同一维度下不同学生的经验可能截然不同，保留这种差异是有意为之。
+  </div>
+</div>
+
+
+<div class="container"><div class="sec-divider"></div></div>
+</section>
+
+<!-- ===== PART 5: 毕业回看 ===== -->
+<section class="sec themes-section" id="s5">
+<div class="container">
+<div class="sec-head">
+<div class="sec-num" style="background:var(--green)">05</div>
+<div><div class="sec-title">毕业回看：县域成长经历中的七个主题</div><div class="sec-sub">高中毕业后的回顾性访谈 · 情绪落在韧性与希望</div></div>
+</div>
+</div>
+
+
+<div class="themes-page">
+  <div class="themes-page-header">
+    <h1>毕业回看：县域成长经历中的七个主题</h1>
+    <p>基于A县·C县·D县·E县追踪学生高中毕业后的回顾性访谈 · 2023-2025</p>
+  </div>
+
+  <div class="themes-grid">
+
+    <!-- 主题一 -->
+    <div class="theme-card t-homeland">
+      <span class="num">01</span>
+      <h3><span class="icon" style="background:var(--accent)">乡</span> 与乡土的关系——"想逃"与"依赖"并存</h3>
+      <div class="finding">县域不是学生想永远留下的地方，但它构成了安全感的底色。离开的渴望和对熟悉空间的依赖同时存在——有时直到第一次离开时才被发现。</div>
+      <div class="quotes">
+        <div class="q">"从小一直想逃出贵州大山，但那是我第一次发现我对它的依赖。" <span class="src">— 潘墨野·E县一中</span></div>
+        <div class="q">"不想待在E县，一直平淡……身处大城市，才能真切感到与社会的联系。" <span class="src">— 韦启程·E县一中</span></div>
+        <div class="q">"一个是故乡，一个是第二故乡。去见更大的世界，退休再回来。" <span class="src">— 黄然·E县一中</span></div>
+      </div>
+    </div>
+
+    <!-- 主题二 -->
+    <div class="theme-card t-disillusion">
+      <span class="num">02</span>
+      <h3><span class="icon" style="background:var(--purple)">碎</span> 对应试承诺的质疑——英雄梦变成小丑</h3>
+      <div class="finding">高考后，多位学生用生动的语言描述理想与现实的落差。这不是抱怨，而是对系统承诺的质疑：学校说"只要努力就能成功"，但努力之后呢？</div>
+      <div class="quotes">
+        <div class="q">"以前做英雄梦，总认为自己高考随便考，结果到头来还真成小丑了。" <span class="src">— 杨毅锋·E县一中</span></div>
+        <div class="q">"学校灌输的思想就是必须读本科……但我发现读本科也不一定能达到他们描述的那种成功。" <span class="src">— 潘墨野·E县一中</span></div>
+        <div class="q">"我戒掉了游戏，放弃了很多爱好想努力学习，但到后来也就这样一个结果……放弃爱好的结果是很少有正面情绪的来源。" <span class="src">— 潘墨野·E县一中</span></div>
+      </div>
+    </div>
+
+    <!-- 主题三 -->
+    <div class="theme-card t-independence">
+      <span class="num">03</span>
+      <h3><span class="icon" style="background:var(--teal)">长</span> 独立与自我认知的生长</h3>
+      <div class="finding">尽管面对结构性困难，几乎所有学生都发展出了更清晰的自我认知。这种独立不是"强大"的同义词，而是"开始知道自己要什么、不要什么"的过程。</div>
+      <div class="quotes">
+        <div class="q">"从小花变成大树——学会自己去看病购物买衣服，稍微独立了一点。" <span class="src">— 黄然·E县一中</span></div>
+        <div class="q">"放弃本科那一刻，我一下子不焦虑了，也不迷茫了，很轻松。" <span class="src">— 潘墨野·E县一中</span></div>
+        <div class="q">"突然发现一个人也可以……原来我是可以的。" <span class="src">— 周暄和·A县一中</span></div>
+      </div>
+    </div>
+
+    <!-- 主题四 -->
+    <div class="theme-card t-rules">
+      <span class="num">04</span>
+      <h3><span class="icon" style="background:var(--slate)">框</span> "条条框框"与自由的张力</h3>
+      <div class="finding">学生并非在"反抗"学校。他们更多是在辨认：哪些规则有用，哪些只是表演；哪些期待是别人强加的，哪些是自己真正要的。这种辨认本身就是主体性的表现。</div>
+      <div class="quotes">
+        <div class="q">"从盒子里跳出来，发现外面还是条条框框。我能跳出这个盒子，但还会跳进更大的盒子。" <span class="src">— 韦启程·E县一中</span></div>
+        <div class="q">"百日誓师就像传销组织……我一个人坐得很直，两眼盯着他冷笑。" <span class="src">— 潘墨野·E县一中</span></div>
+        <div class="q">"驴被牵引绳牵着走沙漠，寻找绿洲……但钥匙握在自己手里。" <span class="src">— 杨乐乐·A县一中</span></div>
+      </div>
+    </div>
+
+    <!-- 主题五 -->
+    <div class="theme-card t-unexpected">
+      <span class="num">05</span>
+      <h3><span class="icon" style="background:var(--gold)">暖</span> 意外的支持来源——猫、挚行者和一首歌</h3>
+      <div class="finding">最关键的支持往往不来自制度化渠道。它们的共同特点是：不要求学生"变好"，不附加条件，只是"在那里"。正是这种无条件的在场，在关键时刻提供了学生最需要的东西。</div>
+      <div class="quotes">
+        <div class="q">"高考成绩出来我崩溃了，结果我家那只大猫趴我腿上睡得很香，我也一下子平静下来。" <span class="src">— 潘墨野·E县一中</span></div>
+        <div class="q">"（挚行者）每次给我的建议不一定是最好的，但一定是我内心最想要的。" <span class="src">— 潘墨野·E县一中</span></div>
+        <div class="q">"Beyond——失落时听，开心时也听。" <span class="src">— 蒙竞成·C县中学</span></div>
+      </div>
+    </div>
+
+    <!-- 主题六 -->
+    <div class="theme-card t-future">
+      <span class="num">06</span>
+      <h3><span class="icon" style="background:var(--blue)">路</span> 未来想象——"在哪"比"做什么"更清晰</h3>
+      <div class="finding">对"做什么"的想象普遍模糊，但对"在哪里""过什么样的生活"的感受是清晰的。信息支持充分的学生（如有姐姐做信息桥梁者）方向更具体——不是学生没有想法，而是想法需要信息和支持来落地。</div>
+      <div class="quotes">
+        <div class="q">"做什么无所谓，在那个地方更重要。" <span class="src">— 黄然·E县一中</span></div>
+        <div class="q">"想做音乐"→"只能当副业"→ 主填医学（因赚钱）。"哪个学校学费便宜考哪个。" <span class="src">— 蒙竞成·C县中学</span></div>
+        <div class="q">"想学心理学/新闻学" → "什么都不想学，听家长的。" <span class="src">— 杨乐乐·A县一中</span></div>
+      </div>
+    </div>
+
+    <!-- 主题七：跨两列 -->
+    <div class="theme-card t-hope">
+      <span class="num">07</span>
+      <h3><span class="icon" style="background:var(--green)">光</span> 韧性与希望——"眼里还有光"</h3>
+      <div class="finding" style="text-align:center;">在幻灭、挫败、信息匮乏的处境中，几乎所有学生的叙述最终都落在某种形式的希望上。这种韧性不是正能量口号，而是在真实经历过挫败之后仍然选择往前走的姿态。<strong>问题不在于他们缺乏韧性，而在于现有的支持体系是否能接住这种韧性，并把它转化为可操作的方向。</strong></div>
+      <div class="hope-quotes">
+        <div class="hope-q">"虽然成了小丑，但眼里还有光，还是带有希望。"<span class="src">杨毅锋·E县一中</span></div>
+        <div class="hope-q">"深处的话还是人往高处走。"<span class="src">韦启程·E县一中</span></div>
+        <div class="hope-q">"钥匙握在自己手里。"<span class="src">杨乐乐·A县一中</span></div>
+        <div class="hope-q">"只要没发生的事情都是希望。"<span class="src">周暄和·A县一中</span></div>
+        <div class="hope-q">"去见一下更大的世界，退休再回来。"<span class="src">黄然·E县一中</span></div>
+        <div class="hope-q">"我知道我想要什么，我也知道我想要干什么。"<span class="src">潘墨野·E县一中</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-note">
+    数据来源：PEER追踪研究 · 2023-2025 · A县/C县/D县/E县学生深度访谈。引文均为学生原话，使用化名，已匿名处理。<br>
+    同一主题下不同学生的体验可能截然不同，保留差异是有意为之。
+  </div>
+</div>
+
+
+</section>
+
+<section class="closing" id="closing">
+<div class="container">
+<h2>回应核心问题</h2>
+<div class="resp">
+学生身上的<strong>希望感是真实存在的</strong>——问题不在于他们缺乏韧性，<br>而在于现有的支持体系是否能<strong>接住这种韧性</strong>，并把它<strong>转化为可操作的方向</strong>。<br><br>
+在城镇化变局中，支持体系需要更新的不是"做更多"，<br>而是<strong>让支持的指向从"应试达标"扩展到"帮助学生建立对自己未来的具体想象"</strong>。
+</div>
+<p class="org">PEER毅恒挚友 · 定量调查 N=1,458 + 6位学生2-3年追踪 + 3位补充访谈</p>
+</div>
+</section>
+
+</body>
+</html>
